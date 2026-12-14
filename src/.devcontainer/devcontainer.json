@@ -27,9 +27,7 @@
       "extensions": [
         "GitHub.vscode-pull-request-github",
         "ms-vscode.makefile-tools",
-        "streetsidesoftware.code-spell-checker",
-        "VisualStudioExptTeam.intellicode-api-usage-examples",
-        "VisualStudioExptTeam.vscodeintellicode"
+        "streetsidesoftware.code-spell-checker"
       ],
       "settings": {
         // Set common indentation policy
