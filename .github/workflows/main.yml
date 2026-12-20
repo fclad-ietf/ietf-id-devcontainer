@@ -3,6 +3,8 @@ name: Build and push devcontainer image
 on:
   push:
     branches: ['master']
+  pull_request:
+    branches: ['master']
 
 jobs:
   build-and-push-image:
@@ -33,7 +35,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Pre-build dev container image
+      - name: Build and test image (amd64)
+        uses: devcontainers/ci@v0.3
+        with:
+          subFolder: src
+          imageName: ghcr.io/${{ github.repository }}
+          cacheFrom: ghcr.io/${{ github.repository }}
+          push: never
+          runCmd: bash test/smoke-test.sh
+
+      - name: Build and push multi-platform image
+        if: github.event_name == 'push'
         uses: devcontainers/ci@v0.3
         with:
           subFolder: src
